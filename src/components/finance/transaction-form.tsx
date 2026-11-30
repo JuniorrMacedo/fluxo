@@ -229,7 +229,7 @@ export function TransactionForm({ initial, onDone }: { initial: TransactionFormV
         {!editing && !isCard && (
           <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-ink-2 sm:col-span-2">
             <Paperclip size={14} />
-            {file ? file.name : "Anexar comprovante (PDF ou imagem, até 5 MB)"}
+            {file ? file.name : "Anexar comprovante (PDF ou imagem, até 4 MB)"}
             <input type="file" accept="application/pdf,image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           </label>
         )}

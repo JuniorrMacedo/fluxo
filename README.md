@@ -311,7 +311,7 @@ insights usam as **mesmas funções** de `src/modules/ledger`.
   enviados pelo cliente.
 - **Exclusão de conta**: exige a senha atual e a palavra `EXCLUIR`; remove todos os documentos do usuário (inclusive
   anexos no GridFS e sessões) e libera o e-mail para um novo cadastro.
-- Anexos: tipos permitidos (PDF, PNG, JPG, WEBP), limite de 5 MB, nome sanitizado e acesso restrito ao dono.
+- Anexos: tipos permitidos (PDF, PNG, JPG, WEBP), limite de 4 MB, nome sanitizado e acesso restrito ao dono.
 
 ---
 

@@ -12,7 +12,8 @@ mongoose.set("strictQuery", true);
 /** Conexão única reaproveitada entre requisições (e entre recargas em desenvolvimento). */
 export async function connectDB(): Promise<typeof mongoose> {
   if (cache.conn) return cache.conn;
-  const uri = process.env.MONGODB_URI;
+  // FLUXO_MONGODB_URI: nome criado pela integração MongoDB Atlas da Vercel (prefixo do projeto).
+  const uri = process.env.MONGODB_URI ?? process.env.FLUXO_MONGODB_URI;
   if (!uri) throw new Error("MONGODB_URI não configurada");
   if (!cache.promise) {
     cache.promise = mongoose.connect(uri, { maxPoolSize: 10 }).then((m) => {
