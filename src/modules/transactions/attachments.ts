@@ -6,7 +6,8 @@ import { AppError, notFound } from "@/lib/errors";
 import { Transaction } from "@/models";
 import { assertOwned } from "@/modules/shared/ownership";
 
-const MAX_SIZE = 5 * 1024 * 1024;
+// 4 MB: abaixo do limite de 4,5 MB do corpo de requisição das funções da Vercel.
+const MAX_SIZE = 4 * 1024 * 1024;
 const ALLOWED = ["image/png", "image/jpeg", "image/webp", "application/pdf"];
 const MAX_PER_TX = 5;
 
@@ -19,7 +20,7 @@ async function bucket() {
 export async function addAttachment(userId: string, transactionId: string, file: File) {
   const tx = await assertOwned(Transaction, userId, transactionId, "Movimentação");
   if (!ALLOWED.includes(file.type)) throw new AppError("VALIDATION", "Formato não suportado. Envie PDF, PNG, JPG ou WEBP.");
-  if (file.size > MAX_SIZE) throw new AppError("VALIDATION", "Arquivo maior que 5 MB.");
+  if (file.size > MAX_SIZE) throw new AppError("VALIDATION", "Arquivo maior que 4 MB.");
   if ((tx.attachments?.length ?? 0) >= MAX_PER_TX) throw new AppError("VALIDATION", `Máximo de ${MAX_PER_TX} anexos por movimentação.`);
   const b = await bucket();
   const filename = file.name.replace(/[^\w.\- ]+/g, "_").slice(0, 120) || "anexo";
